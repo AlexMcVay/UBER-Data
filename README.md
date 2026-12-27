@@ -4,20 +4,20 @@ This repository contains the SQL database schema for a hypothetical UBER-like ri
 
 ## Database Schema
 
-The database schema is defined in the `UBER.sql` file, which contains the SQL code to create the necessary tables and relationships.
+The database schema is defined in the `UBER.sql` file, which contains the Oracle SQL to create the tables and relationships.
 
 ### ERD
 
-The EDR is defined in the `ERD.md` file, which contains the SQL code to create the necessary tables and relationships.
+The ERD is in the `ERD.md` file, drawn as a Mermaid diagram.
 
 
 ### Entities
 
 The following entities are represented in the schema:
 
-* **Users**: Represented by the `user` table, which stores information about each user, including their ID, name, email, phone number, and password.
-* **Drivers**: Represented by the `driver` table, which stores information about each driver, including their ID, name, and vehicle information.
-* **Vehicles**: Represented by the `vehicle` table, which stores information about each vehicle, including its ID, make, model, and license plate number.
+* **Users**: Represented by the `app_user` table, which stores each user's ID, name, email, phone number, and password hash. The `rider` and `driver` tables say which users ride and which drive.
+* **Drivers**: Represented by the `driver` table, which stores the ID of each user who drives.
+* **Vehicles**: Represented by the `vehicle` table, which stores information about each vehicle, including its ID, driver, model, and license plate number.
 * **Rides**: Represented by the `ride` table, which stores information about each ride, including its ID, pickup and dropoff locations, and timestamps.
 * **Locations**: Represented by the `location` table, which stores information about each location, including its ID, address, and coordinates.
 

@@ -1,22 +1,51 @@
 ## ERD
 
 ```mermaid
-graph LR
-    User(id, name, email, phone_number, password) -->|1:N|Ride
-    Driver(id, name, vehicle_id) -->|1:N|Vehicle
-    Vehicle(id, make, model, license_plate) -->|1:N|Ride
-    Ride(id, pickup_location, dropoff_location, timestamp) -->|M:1|Location
-    Location(id, address, coordinates) -->|1:N|Ride
-    User -->|1:N|Payment
-    Ride -->|1:1|Payment
-    Driver -->|1:N|Rating
-    Ride -->|1:1|Rating
-    style User fill:#fff,stroke:#000,stroke-width:4px
-    style Driver fill:#fff,stroke:#000,stroke-width:4px
-    style Vehicle fill:#fff,stroke:#000,stroke-width:4px
-    style Ride fill:#fff,stroke:#000,stroke-width:4px
-    style Location fill:#fff,stroke:#000,stroke-width:4px
-    style Payment fill:#fff,stroke:#000,stroke-width:4px
-    style Rating fill:#fff,stroke:#000,stroke-width:4px
+erDiagram
+    LOCATION ||--o{ APP_USER : "home of"
+    APP_USER ||--o| RIDER : "can be"
+    APP_USER ||--o| DRIVER : "can be"
+    DRIVER ||--o{ VEHICLE : owns
+    RIDER ||--o{ RIDE : takes
+    DRIVER ||--o{ RIDE : drives
+    VEHICLE ||--o{ RIDE : "used for"
+    LOCATION ||--o{ RIDE : "pickup or dropoff"
 
+    LOCATION {
+        number id PK
+        varchar2 address
+        float x
+        float y
+    }
+    APP_USER {
+        number id PK
+        varchar2 first_name
+        varchar2 last_name
+        varchar2 email
+        varchar2 phone_number
+        number location_id FK
+    }
+    RIDER {
+        number id PK
+    }
+    DRIVER {
+        number id PK
+    }
+    VEHICLE {
+        number id PK
+        number driver_id FK
+        varchar2 model
+        varchar2 license_plate
+    }
+    RIDE {
+        number id PK
+        number rider_id FK
+        number driver_id FK
+        number vehicle_id FK
+        number pickup_location FK
+        number dropoff_location FK
+        date pickup_time
+        date dropoff_time
+        number price
+    }
 ```
